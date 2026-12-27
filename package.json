@@ -1,30 +1,6 @@
 {
-  "name": "scan-hub",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "android:add": "npx cap add android",
-    "android:sync": "npm run build && npx cap sync android",
-    "android:open": "npx cap open android"
-  },
-  "dependencies": {
-    "@capacitor/android": "^7.0.0",
-    "@capacitor/core": "^7.0.0",
-    "@capacitor/share": "^7.0.0",
-    "@zxing/browser": "^0.1.5",
-    "jsqr": "^1.4.0",
-    "lucide-react": "^0.468.0",
-    "qrcode": "^1.5.4",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "^7.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.5"
-  }
+  "name":"scan-hub","version":"1.0.0","private":true,"type":"module",
+  "scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0","android:add":"npx cap add android","android:sync":"npm run build && npx cap sync android","android:open":"npx cap open android","icons:prepare":"mkdir -p resources && npx sharp-cli -i public/logo.svg -o resources/icon.png resize 1024 1024"},
+  "dependencies":{"@capacitor/android":"^7.0.0","@capacitor/core":"^7.0.0","@capacitor/share":"^7.0.0","@zxing/browser":"^0.1.5","jsqr":"^1.4.0","lucide-react":"^0.468.0","qrcode":"^1.5.4","react":"^18.3.1","react-dom":"^18.3.1"},
+  "devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^7.0.0","@vitejs/plugin-react":"^4.3.4","sharp-cli":"^5.1.0","vite":"^6.0.5"}
 }
