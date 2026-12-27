@@ -41,7 +41,7 @@ jobs:
       - name: Generate Android app icons
         run: |
           npm run icons:prepare
-          npx capacitor-assets generate --android
+          npx capacitor-assets generate --android --iconBackgroundColor "#FFFFFF" --iconBackgroundColorDark "#FFFFFF"
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build debug APK
