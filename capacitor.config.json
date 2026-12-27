@@ -1,0 +1,6 @@
+{
+  "appId": "com.scanhub.app",
+  "appName": "Scan Hub",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
