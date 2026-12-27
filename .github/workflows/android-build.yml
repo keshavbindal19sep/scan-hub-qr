@@ -38,6 +38,18 @@ jobs:
         run: npm run build
       - name: Add Android platform
         run: npx cap add android
+      - name: Add Android camera permission to manifest
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = '    <uses-permission android:name="android.permission.CAMERA" />\\n'
+          if 'android.permission.CAMERA' not in s:
+              s = s.replace('<application', permission + '    <application', 1)
+          p.write_text(s)
+          print("CAMERA permission present in AndroidManifest.xml")
+          PY
       - name: Generate Android app icons
         run: |
           npm run icons:prepare
